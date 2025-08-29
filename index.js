@@ -10,7 +10,6 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
 
-// Helper: build user_id
 function buildUserId() {
   const fullName = (process.env.FULL_NAME || 'john doe')
     .toLowerCase()
@@ -85,6 +84,13 @@ app.post('/bfhl', (req, res) => {
     return res.status(500).json({ is_success: false, message: 'Internal server error' });
   }
 });
+
+app.get('/bfhl', (req, res) => {
+  res.json({
+    operation_code: 1
+  });
+});
+
 
 app.get('/', (req, res) => res.send('BFHL API is running. POST to /bfhl'));
 
